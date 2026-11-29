@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BLOOMLAND — voxel yang hidup</title>
+  <meta name="description" content="Voxel sandbox yang bisa ditambang dan dibangun, dengan satu aturan diubah: dunianya hidup dan tumbuh sendiri." />
+</head>
+<body>
+  <div id="sky"></div>
+  <canvas id="game"></canvas>
+
+  <div id="hud" class="hud hidden">
+    <div class="brand">
+      <span class="bloom-dot"></span>
+      <div>
+        <div class="title">BLOOMLAND</div>
+        <div class="sub">voxel yang hidup</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="k">Blok hidup</div>
+        <div class="v" id="livingCount">0</div>
+      </div>
+      <div class="stat">
+        <div class="k">Pertumbuhan</div>
+        <div class="v" id="growthRate">+0/dtk</div>
+      </div>
+      <button id="lifeToggle" class="life-toggle" title="Hentikan / lanjutkan kehidupan (L)">
+        <span class="pulse"></span><span class="label">HIDUP</span><span class="key">L</span>
+      </button>
+    </div>
+
+    <div class="crosshair"></div>
+
+    <div class="hotbar-wrap">
+      <div class="block-name" id="blockName">Rumput</div>
+      <div class="hotbar" id="hotbar"></div>
+      <div class="controls">WASD gerak · Spasi lompat · Shift lari · Klik kiri tambang · Klik kanan bangun · 1–7 blok · F terbang · L hidup · R respawn</div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="overlay" class="overlay">
+    <div class="card">
+      <div class="eyebrow">voxel sandbox · satu aturan diubah</div>
+      <h1>BLOOMLAND</h1>
+      <p class="tagline">Tambang, bangun, jelajahi. Tapi dunia ini tidak menunggumu — ia tumbuh sendiri.</p>
+
+      <div class="rule">
+        <div class="box">
+          <h3>Voxel biasa</h3>
+          <p>Dunia diam. Ia hanya berubah saat kamu menambang atau menaruh blok.</p>
+        </div>
+        <div class="box hl">
+          <h3>Di sini</h3>
+          <p>Blok buatan dunia itu hidup: kristal memanjang, lumut merambat, bunga bermunculan. Hanya blok yang <em>kamu</em> pasang yang membeku selamanya.</p>
+        </div>
+      </div>
+
+      <button id="startBtn" class="primary" disabled>Membangun dunia…</button>
+      <div class="controls bottom">WASD gerak · Spasi lompat · Shift lari · Klik kiri tambang · Klik kanan bangun · 1–7 pilih blok · F terbang · L hentikan kehidupan · R respawn</div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay pause hidden">
+    <div class="card small">
+      <div class="eyebrow">jeda</div>
+      <h2>Dunia menunggumu.</h2>
+      <p class="tagline">Lanjutkan untuk kembali. Klik jendela untuk mengunci mouse lagi.</p>
+      <button id="resumeBtn" class="primary">Lanjutkan</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
